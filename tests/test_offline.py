@@ -209,4 +209,29 @@ class HarnessTests(unittest.TestCase):
         client=Mock(); client.invoke_harness.return_value={'stream':self.event()}; self.runtime.invoke(client,self.config,self.runtime.new_session(),'hello')
         validate_parameters(client.invoke_harness.call_args.kwargs,shape)
 
+class GatewayTests(unittest.TestCase):
+    def test_retry_reuses_client_token(self):
+        import setup_gateway
+        operation = Mock(side_effect=[RuntimeError('temporary error'), {'gatewayId': 'demo'}])
+        with patch('setup_gateway.time.sleep'):
+            result = setup_gateway.create_with_retry(operation, 'create_gateway')
+        self.assertEqual(result['gatewayId'], 'demo')
+        first, second = operation.call_args_list
+        self.assertEqual(first.kwargs['clientToken'], second.kwargs['clientToken'])
+
+    def test_explicit_token_preserved(self):
+        import setup_gateway
+        operation = Mock(return_value={'targetId': 'demo'})
+        setup_gateway.create_with_retry(operation, 'create_gateway_target', clientToken='existing-token')
+        self.assertEqual(operation.call_args.kwargs['clientToken'], 'existing-token')
+
+    def test_distinct_creates_have_distinct_tokens(self):
+        import setup_gateway
+        operation = Mock(return_value={})
+        setup_gateway.create_with_retry(operation, 'create_gateway')
+        setup_gateway.create_with_retry(operation, 'create_gateway')
+        first, second = operation.call_args_list
+        self.assertNotEqual(first.kwargs['clientToken'], second.kwargs['clientToken'])
+
+
 if __name__=='__main__': unittest.main()
