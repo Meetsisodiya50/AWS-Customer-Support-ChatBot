@@ -1,5 +1,7 @@
 # AWS Customer Support Chatbot
 
+[![CI](https://github.com/Meetsisodiya50/AWS-Customer-Support-ChatBot/actions/workflows/ci.yml/badge.svg)](https://github.com/Meetsisodiya50/AWS-Customer-Support-ChatBot/actions/workflows/ci.yml)
+
 A customer support chatbot for a fictional online shop. It answers questions from a 32-entry FAQ, collects software bug reports over multiple turns, and creates tickets in DynamoDB. Requests outside its knowledge are redirected to human support.
 
 The chatbot uses one Amazon Bedrock AgentCore managed harness with Amazon Nova Pro. Routing is handled by the system prompt rather than a separate classifier. Infrastructure is deployed with CloudFormation.
@@ -252,5 +254,3 @@ This is a demonstration project, not a production customer support system. Use s
 ## License
 
 See [LICENSE](LICENSE) for copyright and permission notices. The implementation includes existing licensed components and starter code; their original notices and applicable redistribution terms remain in effect.
-
-[![CI](https://github.com/Meetsisodiya50/AWS-Customer-Support-ChatBot/actions/workflows/ci.yml/badge.svg)](https://github.com/Meetsisodiya50/AWS-Customer-Support-ChatBot/actions/workflows/ci.yml)
