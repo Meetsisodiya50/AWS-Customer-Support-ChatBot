@@ -150,7 +150,7 @@ The script uploads the JSONL dataset to S3 and submits a BYOI evaluation using `
 | Automated regression tests | 33/33 passed |
 | Python compatibility | Python 3.10 and 3.12 (CI) |
 | GitHub Actions CI | Passing |
-| AWS SDK | Boto3 and Botocore 1.43.76 (pinned) |
+| AWS SDK | Boto3 and Botocore (pinned in requirements.txt) |
 | Dependency compatibility | Passed |
 | Dependency security audit | Passed on the verified CI run (`urllib3==2.8.0`) |
 | Live smoke evaluation | 6 cases prepared; execution pending |
@@ -159,6 +159,16 @@ The script uploads the JSONL dataset to S3 and submits a BYOI evaluation using `
 | Bedrock correctness | Current-version evaluation pending |
 
 The offline checks validate code behavior using synthetic inputs and mocked AWS services. They do not establish live routing accuracy, FAQ faithfulness or successful AWS deployment. See the [CI workflow](https://github.com/Meetsisodiya50/AWS-Customer-Support-ChatBot/actions/workflows/ci.yml) for the current build status.
+
+### Dependency maintenance
+
+- Dependencies are pinned in `requirements.txt` for reproducible installations.
+- Dependabot checks Python dependencies and GitHub Actions updates weekly.
+- Related AWS SDK dependencies are grouped to maintain compatibility.
+- Incompatible dependency versions are excluded from automated update proposals.
+- The `main` branch is protected by required CI checks before merging.
+
+See [evaluation-results.md](evaluation-results.md) for detailed testing and evaluation results.
 
 ## Implementation screenshots
 
@@ -227,7 +237,11 @@ The screenshots below document the earlier Bedrock Flows and AgentCore integrati
 | `check_harness.py`, `evaluate.py` | Live integration checks and Bedrock judge |
 | `cloudformation-testing.yaml` | S3 and evaluation IAM role |
 | `tests/`, `.github/workflows/` | Offline regression tests and CI |
+| `.github/dependabot.yml` | Automated dependency maintenance |
+| `evaluation-results.md` | Testing results and evaluation observations |
+| `requirements.txt` | Pinned Python dependencies |
 | `cleanup_agentcore.py` | AgentCore resource teardown |
+| `screenshots/` | Implementation and evaluation evidence |
 
 ## Cleanup
 
