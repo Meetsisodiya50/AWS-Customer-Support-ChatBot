@@ -62,7 +62,7 @@ python -m pip check
 python -m unittest discover -s tests -v
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` instead. Run the AWS commands below in Bash (for example, Git Bash or a Linux terminal).
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` instead of `source .venv/bin/activate`. The deployment and cleanup commands below use Bash syntax. If using Git Bash on Windows, activate the environment with `source .venv/Scripts/activate`.
 
 ### Deploy
 
@@ -119,7 +119,7 @@ To change the chatbot's behavior, edit `system_prompt.txt` and run `python creat
 
 ## Testing and evaluation
 
-Local unit tests cover Lambda validation, database failures, prompt construction, session IDs, stream parsing and evaluation data generation. GitHub Actions runs these checks on pushes and pull requests.
+Local unit tests cover Lambda validation, database failures, prompt construction, session IDs, stream parsing, Gateway retry tokens and evaluation data generation. GitHub Actions runs the tests, dependency compatibility checks, Python compilation and a dependency vulnerability audit on pushes and pull requests, using Python 3.10 and 3.12.
 
 The cloud test suite contains 43 single-turn cases, including FAQ grounding, incomplete bug reports, unsupported requests and prompt injection attempts. Each case gets its own session. Start with the six-case smoke subset before running all cases. These commands invoke AWS and may create synthetic tickets; use a dedicated table with no concurrent writers.
 
@@ -147,11 +147,18 @@ The script uploads the JSONL dataset to S3 and submits a BYOI evaluation using `
 
 | Validation | Status |
 | --- | --- |
-| Local regression suite | 30 tests passed with the available SDK (1.43.18) |
-| Live single-turn evaluation | 43 cases prepared; not yet run for this version |
-| Live integration checks | Prepared; not yet run for this version |
-| Bedrock correctness | Not yet measured for this version |
-| GitHub Actions / pinned SDK 1.43.76 | Not yet verified |
+| Automated regression tests | 33/33 passed |
+| Python compatibility | Python 3.10 and 3.12 (CI) |
+| GitHub Actions CI | Passing |
+| AWS SDK | Boto3 and Botocore 1.43.76 (pinned) |
+| Dependency compatibility | Passed |
+| Dependency security audit | Passed on the verified CI run (`urllib3==2.8.0`) |
+| Live smoke evaluation | 6 cases prepared; execution pending |
+| Live single-turn evaluation | 43 cases prepared; execution pending |
+| Live multi-turn integration checks | Prepared; execution pending |
+| Bedrock correctness | Current-version evaluation pending |
+
+The offline checks validate code behavior using synthetic inputs and mocked AWS services. They do not establish live routing accuracy, FAQ faithfulness or successful AWS deployment. See the [CI workflow](https://github.com/Meetsisodiya50/AWS-Customer-Support-ChatBot/actions/workflows/ci.yml) for the current build status.
 
 ## Implementation screenshots
 
@@ -191,6 +198,13 @@ The screenshots below document the earlier Bedrock Flows and AgentCore integrati
 
 ### Bug ticket creation and persistence
 
+<details>
+<summary>Incomplete bug report handling (earlier implementation)</summary>
+
+![Incomplete bug report](screenshots/06-bug-incomplete-details-test.png)
+
+</details>
+
 ![AgentCore bug report](screenshots/agentcore_bug_report_success.png)
 
 ![DynamoDB ticket persistence](screenshots/dynamodb_bug_report_persistence.png)
@@ -200,8 +214,6 @@ The screenshots below document the earlier Bedrock Flows and AgentCore integrati
 ![AgentCore integration checks](screenshots/agentcore_harness_evaluation_success.png)
 
 ![Bedrock Flow correctness evaluation](screenshots/bedrock_evaluation_correctness_1.png)
-
-The screenshots show historical runs of the earlier implementation. Current-version evaluation status is reported in the testing section above.
 
 ## Project files
 
