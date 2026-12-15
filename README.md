@@ -252,3 +252,5 @@ This is a demonstration project, not a production customer support system. Use s
 ## License
 
 See [LICENSE](LICENSE) for copyright and permission notices. The implementation includes existing licensed components and starter code; their original notices and applicable redistribution terms remain in effect.
+
+[![CI](https://github.com/Meetsisodiya50/AWS-Customer-Support-ChatBot/actions/workflows/ci.yml/badge.svg)](https://github.com/Meetsisodiya50/AWS-Customer-Support-ChatBot/actions/workflows/ci.yml)
