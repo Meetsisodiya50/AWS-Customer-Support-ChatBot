@@ -25,6 +25,7 @@ import argparse
 import json
 import sys
 import time
+import uuid
 from pathlib import Path
 
 import boto3
@@ -72,6 +73,9 @@ def stack_outputs(stack_name):
 def create_with_retry(fn, what, attempts=3, delay=10, **kwargs):
     """Freshly created IAM roles can take a few seconds to propagate.
     Retry the create call a couple of times before giving up."""
+    # The create APIs support clientToken. Reuse it across retries of this
+    # operation so an ambiguous network failure does not create a second resource.
+    kwargs.setdefault("clientToken", str(uuid.uuid4()))
     for attempt in range(1, attempts + 1):
         try:
             return fn(**kwargs)
